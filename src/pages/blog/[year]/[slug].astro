@@ -36,7 +36,6 @@ const hasArmenian = /[԰-֏]/.test(post.data.title);
   {(GOATCOUNTER_CODE || LIKES_API) && (
     <script is:inline define:vars={{ gc: GOATCOUNTER_CODE, api: LIKES_API }}>
       const path = location.pathname;
-      const local = /^(localhost|127\.)/.test(location.hostname);
       if (gc) {
         fetch(`https://${gc}.goatcounter.com/counter/${encodeURIComponent(path)}.json`)
           .then((r) => (r.ok ? r.json() : null))
@@ -53,8 +52,7 @@ const hasArmenian = /[԰-֏]/.test(post.data.title);
         const out = document.getElementById('like-count');
         const key = 'liked:' + path;
         const url = `${api}/likes?path=${encodeURIComponent(path)}`;
-        // Local previews never send likes, so never remember them either.
-        let liked = !local && !!localStorage.getItem(key);
+        let liked = !!localStorage.getItem(key);
         let count = 0;
         const show = () => {
           out.textContent = count;
@@ -72,7 +70,6 @@ const hasArmenian = /[԰-֏]/.test(post.data.title);
           liked = !liked;
           count = Math.max(0, count + (liked ? 1 : -1));
           show();
-          if (local) return;
           btn.disabled = true;
           fetch(url, { method: liked ? 'POST' : 'DELETE' })
             .then((r) => (r.ok ? r.json() : Promise.reject()))
