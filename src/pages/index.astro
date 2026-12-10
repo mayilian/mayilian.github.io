@@ -12,7 +12,7 @@ import { EMAIL, CV_URL } from '../config';
 
 const posts = await getPosts();
 // Posts that show how I think, as an engineer and as a person.
-const FEATURED_POSTS = ['the-missing-pirate-manual-amazon', 'on-leaving-armenia'];
+const FEATURED_POSTS = ['the-missing-pirate-manual-amazon', 'lena'];
 const featuredPosts = FEATURED_POSTS.map((id) => posts.find((p) => p.id === id)).filter((p) => p !== undefined);
 
 // Companies shown in full on the home page; the rest appear as chips.
