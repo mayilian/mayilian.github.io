@@ -7,6 +7,12 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    name: 'loor.news',
+    url: 'https://loor.news/',
+    description: 'Armenian news, ranked by importance: daily and weekly top headlines from 31 Armenian sources.',
+    kind: 'Web',
+  },
+  {
     name: 'radiobananas',
     url: 'https://radiobananas.art/',
     description: 'An always-on music radio that every listener hears in sync.',
