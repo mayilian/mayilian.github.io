@@ -60,22 +60,30 @@ const hasArmenian = /[԰-֏]/.test(post.data.title);
           out.textContent = count;
           btn.hidden = false;
           btn.setAttribute('aria-pressed', String(liked));
-          btn.title = liked ? 'Thanks!' : 'Like this post';
+          btn.title = liked ? 'Unlike' : 'Like this post';
         };
         fetch(url)
           .then((r) => r.json())
           .then((d) => { count = d.likes; show(); })
           .catch(() => {});
         btn.addEventListener('click', () => {
-          if (liked) return;
-          liked = true;
-          count += 1;
+          if (btn.disabled) return;
+          const was = { liked, count };
+          liked = !liked;
+          count = Math.max(0, count + (liked ? 1 : -1));
           show();
           if (local) return;
-          fetch(url, { method: 'POST' })
+          btn.disabled = true;
+          fetch(url, { method: liked ? 'POST' : 'DELETE' })
             .then((r) => (r.ok ? r.json() : Promise.reject()))
-            .then((d) => { localStorage.setItem(key, '1'); count = d.likes; show(); })
-            .catch(() => { liked = false; count -= 1; show(); });
+            .then((d) => {
+              if (liked) localStorage.setItem(key, '1');
+              else localStorage.removeItem(key);
+              count = d.likes;
+              show();
+            })
+            .catch(() => { ({ liked, count } = was); show(); })
+            .finally(() => { btn.disabled = false; });
         });
       }
     </script>

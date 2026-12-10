@@ -170,7 +170,6 @@ h1 { font-size: 2rem; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
   transition: color 0.15s, border-color 0.15s;
 }
 #like:hover, #like[aria-pressed='true'] { color: #e0245e; border-color: currentColor; }
-#like[aria-pressed='true'] { cursor: default; }
 
 /* Projects */
 .spaced { margin-top: 3.5rem; }
