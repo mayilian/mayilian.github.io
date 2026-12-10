@@ -84,6 +84,17 @@ h1 { font-size: 2rem; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
   margin-bottom: 0.75rem;
 }
 
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--fg);
+  margin-bottom: 0.25rem;
+}
+.section-head .section-title { margin: 0 0 0.4rem; }
+.section-head a { font-size: 0.85rem; color: var(--muted); text-decoration: none; }
+.section-head a:hover { color: var(--link); }
+
 /* Post list */
 .post-list { list-style: none; padding: 0; margin: 0; }
 .post-list li {

@@ -1,5 +1,11 @@
 ---
-import { projects } from '../data/projects';
+import { projects as all } from '../data/projects';
+
+interface Props {
+  limit?: number;
+}
+const { limit } = Astro.props;
+const projects = limit ? all.slice(0, limit) : all;
 ---
 <ul class="project-list">
   {projects.map((p) => (
