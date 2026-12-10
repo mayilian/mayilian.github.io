@@ -25,8 +25,13 @@ const links = [
     <img src="/prof_pic.jpeg" alt="David Mayilian" width="96" height="96" class="avatar" />
     <div>
       <h1>David Mayilian</h1>
+      <p class="hello" aria-label="Hi,">
+        <span lang="en" aria-hidden="true">Hi,</span>
+        <span lang="hy" aria-hidden="true">Բարեւ,</span>
+        <span lang="nl" aria-hidden="true">Hallo,</span>
+      </p>
       <p>
-        <span id="hello" class="hello">Hi</span>, I'm David. I'm a software engineer at AWS in Amsterdam. This blog is where I document and
+        I'm David. I'm a software engineer at AWS in Amsterdam. This blog is where I document and
         share my thoughts, experiences, translations and projects.
       </p>
       <p class="links">
@@ -40,22 +45,6 @@ const links = [
       </p>
     </div>
   </section>
-  <script is:inline>
-    (() => {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const el = document.getElementById('hello');
-      const words = [['Hi', 'en'], ['Բարև', 'hy'], ['Hallo', 'nl']];
-      let i = 0;
-      setInterval(() => {
-        el.classList.add('out');
-        setTimeout(() => {
-          i = (i + 1) % words.length;
-          [el.textContent, el.lang] = words[i];
-          el.classList.remove('out');
-        }, 250);
-      }, 2600);
-    })();
-  </script>
 
   <section>
     <div class="section-head">

@@ -60,15 +60,30 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.2s; }
 ::view-transition-group(*) { animation-duration: 0.3s; }
 
-/* Rotating greeting */
-.hello { display: inline-block; transition: opacity 0.25s, transform 0.25s; }
-.hello.out { opacity: 0; transform: translateY(-0.3em); }
+/* Rotating greeting: words stacked in one grid cell, so nothing around them moves */
+.intro .hello { display: grid; justify-items: start; margin-bottom: 0; perspective: 300px; }
+.hello span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform-origin: 50% 50%;
+  animation: hello-flip 3s infinite;
+}
+.hello span:nth-child(2) { animation-delay: 1s; }
+.hello span:nth-child(3) { animation-delay: 2s; }
+@keyframes hello-flip {
+  0% { opacity: 0; transform: rotateX(-90deg); }
+  5%, 30% { opacity: 1; transform: rotateX(0); }
+  35%, 100% { opacity: 0; transform: rotateX(90deg); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
     animation: none !important;
     transition: none !important;
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hello span:first-child { opacity: 1; }
 }
 
 h1, h2, h3, h4 { line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
