@@ -5,8 +5,7 @@
   --rule: #e4e3dd;
   --link: #1d4ed8;
   --quote: #f1f0ea;
-  --serif: 'Iowan Old Style', 'Charter', 'Sitka Text', Cambria, Georgia, 'Noto Serif Armenian', 'Mshtakan', 'Sylfaen', serif;
-  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Armenian', sans-serif;
+  --sans: 'Helvetica Neue', Helvetica, Arial, 'Noto Sans Armenian', 'Arial Unicode MS', sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
@@ -30,16 +29,17 @@ body {
   padding: 2rem 1.25rem 4rem;
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--serif);
-  font-size: 1.125rem;
-  line-height: 1.7;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
 
-h1, h2, h3, h4 { line-height: 1.25; font-weight: 600; }
+h1, h2, h3, h4 { line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
 h1 { font-size: 2rem; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
 
 /* Header & footer */
