@@ -60,18 +60,23 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.2s; }
 ::view-transition-group(*) { animation-duration: 0.3s; }
 
-/* Rotating greeting: words stacked in one grid cell, so nothing around them moves */
+/* Rotating greeting: words stacked in one grid cell and crossfaded in place.
+   4 words x 1.2s. Delays are shifted by the fade-in time so the first word is
+   already visible on load. */
 .intro .hello { display: grid; justify-items: start; margin-bottom: 0; }
 .hello span {
   grid-area: 1 / 1;
-  visibility: hidden;
-  animation: hello-swap 1.5s step-end infinite;
+  opacity: 0;
+  animation: hello-fade 4.8s ease-in-out infinite;
 }
-.hello span:nth-child(2) { animation-delay: 0.5s; }
-.hello span:nth-child(3) { animation-delay: 1s; }
-@keyframes hello-swap {
-  0% { visibility: visible; }
-  33.333% { visibility: hidden; }
+.hello span:nth-child(1) { animation-delay: -0.35s; }
+.hello span:nth-child(2) { animation-delay: 0.85s; }
+.hello span:nth-child(3) { animation-delay: 2.05s; }
+.hello span:nth-child(4) { animation-delay: 3.25s; }
+@keyframes hello-fade {
+  0% { opacity: 0; filter: blur(5px); }
+  7.3%, 25% { opacity: 1; filter: blur(0); }
+  32.3%, 100% { opacity: 0; filter: blur(5px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -81,7 +86,7 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hello span:first-child { visibility: visible; }
+  .hello span:first-child { opacity: 1; }
 }
 
 h1, h2, h3, h4 { line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
