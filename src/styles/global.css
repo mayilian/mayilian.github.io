@@ -235,3 +235,32 @@ h1 { font-size: 2rem; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
 .project-list a:hover { color: var(--link); }
 .project-list .kind { margin-left: 0.6em; font-size: 0.8rem; color: var(--muted); }
 .project-list p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+/* Experience */
+.jobs { list-style: none; padding: 0; margin: 2rem 0 0; position: relative; }
+.jobs::before {
+  content: '';
+  position: absolute;
+  left: 21px;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  background: var(--rule);
+}
+.jobs li { position: relative; display: flex; align-items: center; gap: 1.1rem; padding: 0.7rem 0; transition: transform 0.2s ease; }
+.jobs li:hover { transform: translateX(4px); }
+.jobs .logo {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 0 0 4px var(--bg);
+}
+.jobs .logo span { font-weight: 700; font-size: 0.95rem; letter-spacing: -0.02em; }
+.jobs .company { color: var(--fg); font-weight: 600; text-decoration: none; }
+.jobs .company:hover { color: var(--link); }
+.jobs .role { margin-left: 0.5em; color: var(--muted); }
+.jobs .when { margin: 0; font-size: 0.85rem; color: var(--muted); }

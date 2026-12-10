@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { jobs } from '../../data/experience';
+---
+<Base title="Experience" description="Where David Mayilian has worked.">
+  <h1>Experience</h1>
+  <p class="lede">Where I've worked as a software engineer.</p>
+  <ol class="jobs">
+    {jobs.map((j) => (
+      <li>
+        <a href={j.url} class="logo" style={`background:${j.logo.bg};color:${j.logo.fg}`} aria-hidden="true" tabindex="-1">
+          {j.logo.path ? (
+            <svg viewBox="0 0 24 24" width={j.logo.size ?? 22} height={j.logo.size ?? 22}><path fill="currentColor" d={j.logo.path} /></svg>
+          ) : (
+            <span>{j.logo.text}</span>
+          )}
+        </a>
+        <div>
+          <a href={j.url} class="company">{j.company}</a>
+          {j.role && <span class="role">{j.role}</span>}
+          {(j.period || j.location) && (
+            <p class="when">{[j.period, j.location].filter(Boolean).join(' · ')}</p>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+</Base>
