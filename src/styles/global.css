@@ -100,8 +100,12 @@ h1 { font-size: 2rem; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
 .intro > div { min-width: 0; }
 .intro h1.hi { font-size: 1.1rem; font-weight: 600; letter-spacing: 0; margin: 0 0 0.5rem; }
 .hi .mark {
-  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 88% / 100% 0.55em;
-  padding: 0 0.1em;
+  /* Looks like selected text (same colors as ::selection) */
+  background: var(--banana);
+  color: #1d1d1b;
+  padding: 0.05em 0.15em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 /* Davi[d|t]: the two letters share one slot and crossfade, so nothing moves */
 .dt { display: inline-grid; }
