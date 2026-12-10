@@ -65,10 +65,10 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0
 .hello span {
   grid-area: 1 / 1;
   visibility: hidden;
-  animation: hello-swap 3s step-end infinite;
+  animation: hello-swap 1.5s step-end infinite;
 }
-.hello span:nth-child(2) { animation-delay: 1s; }
-.hello span:nth-child(3) { animation-delay: 2s; }
+.hello span:nth-child(2) { animation-delay: 0.5s; }
+.hello span:nth-child(3) { animation-delay: 1s; }
 @keyframes hello-swap {
   0% { visibility: visible; }
   33.333% { visibility: hidden; }
