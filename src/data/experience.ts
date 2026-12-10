@@ -35,4 +35,9 @@ export const jobs: Job[] = [
     url: 'https://picsart.com/',
     logo: { path: siPicsart.path, fg: '#ffffff', bg: `#${siPicsart.hex}` },
   },
+  {
+    company: 'Synopsys',
+    url: 'https://www.synopsys.com/',
+    logo: { text: 'S', fg: '#ffffff', bg: '#5a2d82' },
+  },
 ];
