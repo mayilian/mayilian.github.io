@@ -6,4 +6,4 @@ compatibility_date = "2026-12-01"
 # and paste the id it prints here.
 [[kv_namespaces]]
 binding = "LIKES"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "c0c6726d1f0446de99c0e8efd648d6e6"

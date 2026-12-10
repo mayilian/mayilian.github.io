@@ -3,13 +3,15 @@
 // POST /likes?path=/blog/2024/foo/  -> { likes: n }  (one like per visitor IP per post)
 
 const ORIGINS = ['https://davidmayilian.com', 'https://www.davidmayilian.com'];
+// Local previews may read counts but not add likes.
+const READ_ORIGINS = [...ORIGINS, 'http://localhost:4321', 'http://localhost:4322'];
 const PATH_RE = /^\/blog\/\d{4}\/[a-z0-9-]{1,80}\/$/;
 
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('Origin') || '';
     const cors = {
-      'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0],
+      'Access-Control-Allow-Origin': READ_ORIGINS.includes(origin) ? origin : ORIGINS[0],
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       Vary: 'Origin',
     };
