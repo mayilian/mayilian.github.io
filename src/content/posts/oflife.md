@@ -2,6 +2,7 @@
 title: Of Life
 date: 2022-01-03 19:39:00
 description: ""
+draft: true
 ---
 
 Hi there. It's the first month of year of 2022. By the end of this month it will hit my second year living abroad. So, I decided to reflect on the subject a bit.

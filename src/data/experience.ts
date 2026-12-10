@@ -116,7 +116,6 @@ export const move = {
   label: 'Yerevan → Amsterdam',
   date: 'Feb 2020',
   writing: [
-    { label: 'Of Life', url: '/blog/2022/oflife/' },
     { label: 'On Երկրից գնալ', url: '/blog/2023/on-leaving-armenia/' },
   ],
 };
