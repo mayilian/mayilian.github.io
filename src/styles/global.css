@@ -60,10 +60,11 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.2s; }
 ::view-transition-group(*) { animation-duration: 0.3s; }
 
-/* Rotating greeting: words stacked in one grid cell and crossfaded in place.
+/* Rotating greeting: words stacked in one inline grid cell (as wide as the widest
+   word, so the rest of the sentence never moves) and crossfaded in place.
    4 words x 1.2s. Delays are shifted by the fade-in time so the first word is
    already visible on load. */
-.intro .hello { display: grid; justify-items: start; margin-bottom: 0; }
+.hello { display: inline-grid; justify-items: start; vertical-align: bottom; }
 .hello span {
   grid-area: 1 / 1;
   opacity: 0;
