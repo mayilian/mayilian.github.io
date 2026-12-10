@@ -4,7 +4,7 @@ import PostList from '../components/PostList.astro';
 import ProjectList from '../components/ProjectList.astro';
 import { getPosts } from '../lib';
 import { projects } from '../data/projects';
-import { siGithub, siX, siInstagram, siSoundcloud } from 'simple-icons';
+import { siGithub, siX, siInstagram, siSoundcloud, siTelegram } from 'simple-icons';
 
 // Simple Icons no longer ships LinkedIn, so this is a plain "in" mark.
 const linkedin =
@@ -17,6 +17,7 @@ const links = [
   ['LinkedIn', 'https://www.linkedin.com/in/davidmayilian', linkedin],
   ['Instagram', 'https://www.instagram.com/lifeundbananas', siInstagram.path],
   ['SoundCloud', 'https://soundcloud.com/davidmailian', siSoundcloud.path],
+  ['Telegram: Reading with Davit', 'https://t.me/readingwithdavit', siTelegram.path],
 ];---
 <Base>
   <section class="intro">
