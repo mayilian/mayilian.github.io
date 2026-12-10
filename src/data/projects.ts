@@ -51,6 +51,11 @@ export const projects: Project[] = [
     url: 'https://radiobananas.art/',
     description: 'An always-on music radio that every listener hears in sync.',
     kind: 'Web',
+    featured: {
+      image: '/projects/radiobananas.webp',
+      why: 'My own always-on radio station: every listener hears the same track at the same moment.',
+      facts: ['Live 24/7', 'In sync for everyone'],
+    },
   },
   {
     name: 'Nostos',
