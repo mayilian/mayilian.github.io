@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib';
+
+const posts = await getPosts();
+const links = [
+  ['GitHub', 'https://github.com/mayilian'],
+  ['Twitter', 'https://twitter.com/mayiliand'],
+  ['LinkedIn', 'https://www.linkedin.com/in/davidmayilian'],
+  ['Instagram', 'https://www.instagram.com/lifeundbananas'],
+  ['SoundCloud', 'https://soundcloud.com/davidmailian'],
+];
+---
+<Base>
+  <section class="intro">
+    <img src="/prof_pic.jpeg" alt="David Mayilian" width="96" height="96" class="avatar" />
+    <div>
+      <h1>David Mayilian</h1>
+      <p>
+        Hi, I'm David. I'm a software engineer at AWS in Amsterdam. This blog is where I document and
+        share my thoughts, experiences and translations. <em>Opinions are my own.</em>
+      </p>
+      <p class="links">
+        {links.map(([name, href]) => <a href={href} rel="me">{name}</a>)}
+        <a href="https://www.admonymous.co/mayiliad">Anonymous feedback</a>
+      </p>
+    </div>
+  </section>
+
+  <h2 class="section-title">Writing</h2>
+  <PostList posts={posts} />
+</Base>

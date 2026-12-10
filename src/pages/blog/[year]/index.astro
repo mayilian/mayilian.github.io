@@ -1,0 +1,18 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import { getPosts, year } from '../../../lib';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const years = [...new Set(posts.map(year))];
+  return years.map((y) => ({ params: { year: y }, props: { posts: posts.filter((p) => year(p) === y) } }));
+}
+const { year: y } = Astro.params;
+const { posts } = Astro.props;
+---
+<Base title={`Writing from ${y}`}>
+  <h1>{y}</h1>
+  <PostList posts={posts} />
+  <p><a href="/blog/">← All writing</a></p>
+</Base>

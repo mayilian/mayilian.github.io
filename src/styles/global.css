@@ -1,0 +1,135 @@
+:root {
+  --bg: #fbfbf8;
+  --fg: #1d1d1b;
+  --muted: #6b6b66;
+  --rule: #e4e3dd;
+  --link: #1d4ed8;
+  --quote: #f1f0ea;
+  --serif: 'Iowan Old Style', 'Charter', 'Sitka Text', Cambria, Georgia, 'Noto Serif Armenian', 'Mshtakan', 'Sylfaen', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Armenian', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615;
+    --fg: #e8e6e1;
+    --muted: #9a988f;
+    --rule: #2e2d2a;
+    --link: #8ab4ff;
+    --quote: #20201e;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0 auto;
+  max-width: 42rem;
+  padding: 2rem 1.25rem 4rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+h1, h2, h3, h4 { line-height: 1.25; font-weight: 600; }
+h1 { font-size: 2rem; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
+
+/* Header & footer */
+.site-header, .site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+}
+.site-header { margin-bottom: 3.5rem; }
+.site-header nav { display: flex; gap: 1.25rem; }
+.site-header a { color: var(--muted); text-decoration: none; }
+.site-header a:hover { color: var(--fg); }
+.site-header .site-name { color: var(--fg); font-weight: 600; }
+.site-footer {
+  margin-top: 5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.85rem;
+  flex-wrap: wrap;
+}
+
+/* Home intro */
+.intro { display: flex; gap: 1.5rem; align-items: flex-start; margin-bottom: 3.5rem; }
+.intro p { margin: 0.5rem 0; }
+.avatar { border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; font-family: var(--sans); font-size: 0.95rem; }
+@media (max-width: 540px) {
+  .intro { flex-direction: column; }
+}
+
+.section-title {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+/* Post list */
+.post-list { list-style: none; padding: 0; margin: 0; }
+.post-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.post-list a { color: var(--fg); text-decoration: none; }
+.post-list a:hover { color: var(--link); }
+.post-list time, .post-header time {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 540px) {
+  .post-list li { flex-direction: column; gap: 0.1rem; }
+}
+
+/* Post */
+.post-header { margin-bottom: 2.5rem; }
+.prose > :first-child { margin-top: 0; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1.25em; }
+.prose h1 { font-size: 1.6rem; margin-top: 2.5rem; }
+.prose h2 { font-size: 1.4rem; margin-top: 2.5rem; }
+.prose h3 { font-size: 1.2rem; margin-top: 2rem; }
+.prose h4 { font-size: 1rem; margin-top: 1.75rem; }
+.prose li { margin: 0.3em 0; }
+.prose img { max-width: 100%; height: auto; border-radius: 4px; }
+.prose blockquote {
+  margin: 1.5em 0;
+  padding: 0.75em 1.25em;
+  border-left: 3px solid var(--rule);
+  background: var(--quote);
+  border-radius: 0 4px 4px 0;
+}
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5em 0; }
+.prose code { font-family: var(--mono); font-size: 0.88em; background: var(--quote); padding: 0.1em 0.3em; border-radius: 3px; }
+.prose pre { background: var(--quote); padding: 1rem; overflow-x: auto; border-radius: 4px; font-size: 0.9rem; }
+.prose pre code { background: none; padding: 0; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 0.95em; }
+.prose th, .prose td { border-bottom: 1px solid var(--rule); padding: 0.4em 0.6em; text-align: left; }
+
+.back { margin-top: 3rem; font-family: var(--sans); font-size: 0.95rem; }
