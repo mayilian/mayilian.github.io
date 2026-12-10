@@ -69,7 +69,11 @@ h1 { font-size: 2rem; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
 .intro { display: flex; gap: 1.5rem; align-items: flex-start; margin-bottom: 3.5rem; }
 .intro p { margin: 0.5rem 0; }
 .avatar { border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-.links { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; font-family: var(--sans); font-size: 0.95rem; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1rem !important; font-size: 0.95rem; }
+.links .icon { display: inline-flex; color: var(--muted); transition: color 0.15s, transform 0.15s; }
+.links .icon:hover { color: var(--fg); transform: translateY(-1px); }
+.links svg { fill: currentColor; }
+.links .sep { color: var(--rule); }
 @media (max-width: 540px) {
   .intro { flex-direction: column; }
 }

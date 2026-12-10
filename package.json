@@ -11,5 +11,8 @@
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "simple-icons": "^16.40.0"
   }
 }
