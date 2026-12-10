@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import { GOATCOUNTER_CODE } from '../config';
+import SocialIcons from '../components/SocialIcons.astro';
+import { secondary, FEEDBACK_URL } from '../data/social';
 
 interface Props {
   title?: string;
@@ -44,8 +46,11 @@ const canonical = new URL(Astro.url.pathname.replace(/^\/+/, '/'), Astro.site ??
       <slot />
     </main>
     <footer class="site-footer">
-      <span>© {new Date().getFullYear()} David Mayilian</span>
-      <span>Opinions are my own.</span>
+      <span>© {new Date().getFullYear()} David Mayilian · Opinions are my own.</span>
+      <span class="links">
+        <SocialIcons items={secondary} size={16} />
+        <a href={FEEDBACK_URL}>Anonymous feedback</a>
+      </span>
     </footer>
   </body>
 </html>

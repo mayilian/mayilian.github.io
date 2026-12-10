@@ -23,6 +23,8 @@ export interface Job {
   logo: Logo;
   roles: Role[]; // newest first
   about?: string;
+  // One-line impact bullets shown on the home page.
+  highlights?: string[];
   links?: { label: string; url: string }[];
   writing?: { label: string; url: string }[];
 }
@@ -42,6 +44,10 @@ export const jobs: Job[] = [
     logo: { svg: awsLogo, fg: '#fff', bg: '#232f3e' },
     roles: [{ title: 'Software Engineer', start: '2021-11' }],
     about: "Building Amazon Q, AWS's generative-AI assistant. Before that, Dev Environments for Amazon CodeCatalyst.",
+    highlights: [
+      "Building Amazon Q, AWS's generative-AI assistant for developers and businesses.",
+      'Built Dev Environments for Amazon CodeCatalyst: cloud workspaces developers code in.',
+    ],
     links: [
       { label: 'Amazon Q', url: 'https://aws.amazon.com/q/' },
       { label: 'CodeCatalyst', url: 'https://codecatalyst.aws/' },
@@ -73,6 +79,7 @@ export const jobs: Job[] = [
     roles: [{ title: 'Software Developer', start: '2014-10', end: '2016-07' }],
     about:
       'The Picsart Android app: social-network features, analytics, support and notification integrations, and an in-house mobile analytics system built from scratch.',
+    highlights: ['Built in-house mobile analytics from scratch for the Picsart Android app, used by millions.'],
   },
   {
     company: 'Startup',

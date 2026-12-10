@@ -1,0 +1,21 @@
+---
+import type { Project } from '../data/projects';
+interface Props {
+  project: Project;
+  eager?: boolean;
+}
+const { project: p, eager } = Astro.props;
+const f = p.featured!;
+---
+<article class="card">
+  <a href={p.url} class="card-img" tabindex="-1" aria-hidden="true">
+    <img src={f.image} alt="" width="640" height="400" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </a>
+  <div class="card-body">
+    <h3><a href={p.url}>{p.name}</a> <span class="kind">{p.kind}</span></h3>
+    <p>{f.why}</p>
+    <ul class="facts">
+      {[...f.facts, ...(f.stack ?? [])].map((x) => <li>{x}</li>)}
+    </ul>
+  </div>
+</article>

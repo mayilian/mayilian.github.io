@@ -1,0 +1,13 @@
+---
+import type { Social } from '../data/social';
+interface Props {
+  items: Social[];
+  size?: number;
+}
+const { items, size = 20 } = Astro.props;
+---
+{items.map((s) => (
+  <a href={s.url} rel="me" class="icon" aria-label={s.name} title={s.name}>
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" fill-rule="evenodd"><path d={s.path} /></svg>
+  </a>
+))}

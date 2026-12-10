@@ -1,24 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
-import ProjectList from '../components/ProjectList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SocialIcons from '../components/SocialIcons.astro';
+import CompanyLogo from '../components/CompanyLogo.astro';
 import { getPosts } from '../lib';
-import { projects } from '../data/projects';
-import { siGithub, siX, siInstagram, siSoundcloud, siTelegram } from 'simple-icons';
-
-// Simple Icons no longer ships LinkedIn, so this is a plain "in" mark.
-const linkedin =
-  'M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zM8.6 7a1.6 1.6 0 1 1-3.2 0a1.6 1.6 0 1 1 3.2 0zM5.6 9.8h2.8v8.7H5.6zM10.6 9.8h2.7V11c.5-.8 1.5-1.4 2.8-1.4c2.2 0 3.3 1.4 3.3 3.8v5.1h-2.8v-4.6c0-1.2-.4-2-1.5-2s-1.7.8-1.7 2v4.6h-2.8z';
+import { projects, featured, others } from '../data/projects';
+import { jobs, period } from '../data/experience';
+import { primary } from '../data/social';
+import { EMAIL, CV_URL } from '../config';
 
 const posts = await getPosts();
-const links = [
-  ['GitHub', 'https://github.com/mayilian', siGithub.path],
-  ['X (Twitter)', 'https://twitter.com/mayiliand', siX.path],
-  ['LinkedIn', 'https://www.linkedin.com/in/davidmayilian', linkedin],
-  ['Instagram', 'https://www.instagram.com/lifeundbananas', siInstagram.path],
-  ['SoundCloud', 'https://soundcloud.com/davidmailian', siSoundcloud.path],
-  ['Telegram: Reading with Davit', 'https://t.me/readingwithdavit', siTelegram.path],
-];
+// Posts that show how I think, as an engineer and as a person.
+const FEATURED_POSTS = ['the-missing-pirate-manual-amazon', 'on-leaving-armenia'];
+const featuredPosts = FEATURED_POSTS.map((id) => posts.find((p) => p.id === id)).filter((p) => p !== undefined);
+
+const highlighted = jobs.filter((j) => j.highlights?.length);
+const earlier = jobs.filter((j) => !j.highlights?.length);
 ---
 <Base>
   <section class="intro">
@@ -26,27 +24,51 @@ const links = [
     <div>
       <h1>David Mayilian</h1>
       <p class="hero-line">
-        Software engineer building generative AI at <a href="https://aws.amazon.com/">AWS</a>. <a href="/projects/">Product builder</a> after hours.
+        Engineer building generative AI at <a href="https://aws.amazon.com/">AWS</a>, and products for the markets big tech overlooks.
       </p>
-      <p class="hero-sub">Amsterdam, by way of Yerevan. Writing on books, cities and work, in English and Armenian.</p>
-      <p class="links">
-        {links.map(([name, href, path]) => (
-          <a href={href} rel="me" class="icon" aria-label={name} title={name}>
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill-rule="evenodd"><path d={path} /></svg>
-          </a>
-        ))}
-        <span class="sep" aria-hidden="true">·</span>
-        <a href="https://www.admonymous.co/mayiliad">Anonymous feedback</a>
+      <p class="hero-sub">
+        <a href="https://loor.news/">loor.news</a> ranks Armenian news from 31 sources. <a href="https://speakfluent.app/">SpeakFluent</a> has helped 3,000+ newcomers prepare for the Dutch speaking exam. Amsterdam, by way of Yerevan.
       </p>
+      <div class="cta">
+        {EMAIL && <a href={`mailto:${EMAIL}`} class="btn btn-primary">Email me</a>}
+        {CV_URL && <a href={CV_URL} class="btn">CV</a>}
+        <span class="links"><SocialIcons items={primary} /></span>
+      </div>
     </div>
   </section>
 
   <section>
     <div class="section-head">
-      <h2 class="section-title">Projects</h2>
+      <h2 class="section-title">Things I've built</h2>
       <a href="/projects/">All {projects.length} →</a>
     </div>
-    <ProjectList limit={4} />
+    <div class="cards">
+      {featured.map((p, i) => <ProjectCard project={p} eager={i === 0} />)}
+    </div>
+    <p class="also">
+      Also: {others.map((p, i) => (
+        <>{i > 0 && ' · '}<a href={p.url}>{p.name}</a></>
+      ))}
+    </p>
+  </section>
+
+  <section class="spaced">
+    <div class="section-head">
+      <h2 class="section-title">Work</h2>
+      <a href="/experience/">Full experience →</a>
+    </div>
+    <ul class="work">
+      {highlighted.map((j) => (
+        <li>
+          <CompanyLogo logo={j.logo} href={j.url} />
+          <div>
+            <p class="work-head"><strong>{j.company}</strong> <span class="when">{j.roles[0].title} · {period({ ...j.roles[0], start: j.roles[j.roles.length - 1].start })}</span></p>
+            <ul class="bullets">{j.highlights!.map((h) => <li>{h}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="also">Also: {earlier.filter((j) => j.url).map((j) => j.company).join(' · ')}</p>
   </section>
 
   <section class="spaced">
@@ -54,6 +76,6 @@ const links = [
       <h2 class="section-title">Writing</h2>
       <a href="/blog/">All {posts.length} →</a>
     </div>
-    <PostList posts={posts.slice(0, 5)} />
+    <PostList posts={featuredPosts} />
   </section>
 </Base>

@@ -1,9 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProjectList from '../../components/ProjectList.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { featured, others } from '../../data/projects';
 ---
-<Base title="Projects" description="Things David Mayilian has built.">
+<Base title="Projects" description="Products and experiments by David Mayilian: apps, hardware and AI tools.">
   <h1>Projects</h1>
-  <p class="lede">Things I've built, mostly for fun.</p>
-  <ProjectList />
+  <p class="lede">Apps, hardware and experiments, mostly for markets big tech overlooks.</p>
+  <div class="cards">
+    {featured.map((p, i) => <ProjectCard project={p} eager={i === 0} />)}
+  </div>
+  <h2 class="section-title spaced">More experiments</h2>
+  <ul class="project-list">
+    {others.map((p) => (
+      <li>
+        <a href={p.url}>{p.name}</a>
+        <span class="kind">{p.kind}</span>
+        <p>{p.description}</p>
+      </li>
+    ))}
+  </ul>
 </Base>
