@@ -1,0 +1,12 @@
+---
+import { projects } from '../data/projects';
+---
+<ul class="project-list">
+  {projects.map((p) => (
+    <li>
+      <a href={p.url}>{p.name}</a>
+      <span class="kind">{p.kind}</span>
+      <p>{p.description}</p>
+    </li>
+  ))}
+</ul>

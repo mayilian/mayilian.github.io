@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
+import ProjectList from '../components/ProjectList.astro';
 import { getPosts } from '../lib';
 
 const posts = await getPosts();
@@ -30,4 +31,7 @@ const links = [
 
   <h2 class="section-title">Writing</h2>
   <PostList posts={posts} />
+
+  <h2 class="section-title spaced">Projects</h2>
+  <ProjectList />
 </Base>

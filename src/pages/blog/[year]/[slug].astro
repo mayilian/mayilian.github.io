@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { getPosts, year, formatDate } from '../../../lib';
+import { GOATCOUNTER_CODE, LIKES_API } from '../../../config';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -15,11 +16,57 @@ const hasArmenian = /[԰-֏]/.test(post.data.title);
   <article lang={hasArmenian ? 'hy' : 'en'}>
     <header class="post-header">
       <h1>{post.data.title}</h1>
-      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      <p class="meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {GOATCOUNTER_CODE && <span id="views" hidden></span>}
+      </p>
     </header>
     <div class="prose">
       <Content />
     </div>
   </article>
-  <p class="back"><a href="/blog/">← All writing</a></p>
+  <div class="post-footer">
+    <a href="/blog/">← All writing</a>
+    {LIKES_API && (
+      <button id="like" type="button" aria-pressed="false" hidden>
+        <span aria-hidden="true">♥</span> <span id="like-count"></span>
+      </button>
+    )}
+  </div>
+  {(GOATCOUNTER_CODE || LIKES_API) && (
+    <script is:inline define:vars={{ gc: GOATCOUNTER_CODE, api: LIKES_API }}>
+      const path = location.pathname;
+      const local = /^(localhost|127\.)/.test(location.hostname);
+      if (gc) {
+        fetch(`https://${gc}.goatcounter.com/counter/${encodeURIComponent(path)}.json`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (!d) return;
+            const el = document.getElementById('views');
+            el.textContent = `${d.count} views`;
+            el.hidden = false;
+          })
+          .catch(() => {});
+      }
+      if (api) {
+        const btn = document.getElementById('like');
+        const out = document.getElementById('like-count');
+        const key = 'liked:' + path;
+        const show = (n, liked) => {
+          out.textContent = n;
+          btn.hidden = false;
+          btn.setAttribute('aria-pressed', String(liked));
+          btn.title = liked ? 'Thanks!' : 'Like this post';
+        };
+        const url = `${api}/likes?path=${encodeURIComponent(path)}`;
+        fetch(url).then((r) => r.json()).then((d) => show(d.likes, !!localStorage.getItem(key))).catch(() => {});
+        btn.addEventListener('click', () => {
+          if (localStorage.getItem(key)) return;
+          localStorage.setItem(key, '1');
+          show(Number(out.textContent) + 1, true);
+          if (!local) fetch(url, { method: 'POST' }).catch(() => {});
+        });
+      }
+    </script>
+  )}
 </Base>

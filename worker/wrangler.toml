@@ -1,0 +1,9 @@
+name = "likes"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Create the namespace with `npx wrangler kv namespace create LIKES`
+# and paste the id it prints here.
+[[kv_namespaces]]
+binding = "LIKES"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
