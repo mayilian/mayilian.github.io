@@ -9,6 +9,7 @@ interface Props {
   description?: string;
 }
 const { title, description = 'Personal blog of David Mayilian.' } = Astro.props;
+const isHome = Astro.url.pathname === '/';
 const fullTitle = title ? `${title} · David Mayilian` : 'David Mayilian';
 const canonical = new URL(Astro.url.pathname.replace(/^\/+/, '/'), Astro.site ?? 'https://davidmayilian.com');
 ---
@@ -34,7 +35,11 @@ const canonical = new URL(Astro.url.pathname.replace(/^\/+/, '/'), Astro.site ??
   </head>
   <body>
     <header class="site-header">
-      <a href="/" class="site-name">David Mayilian</a>
+      {!isHome && (
+        <a href="/" class="home-avatar" title="Home">
+          <img src="/prof_pic.jpeg" alt="David Mayilian, home" width="36" height="36" />
+        </a>
+      )}
       <nav>
         <a href="/projects/">Projects</a>
         <a href="/blog/">Writing</a>
