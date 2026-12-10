@@ -62,7 +62,12 @@ const hasArmenian = /[԰-֏]/.test(post.data.title);
         };
         fetch(url)
           .then((r) => r.json())
-          .then((d) => { count = d.likes; show(); })
+          .then((d) => {
+            count = d.likes;
+            // A remembered like the server doesn't have (e.g. from an old test) is stale.
+            if (liked && count === 0) { liked = false; localStorage.removeItem(key); }
+            show();
+          })
           .catch(() => {});
         btn.addEventListener('click', () => {
           if (btn.disabled) return;
