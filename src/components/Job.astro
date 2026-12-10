@@ -1,0 +1,38 @@
+---
+import CompanyLogo from './CompanyLogo.astro';
+import { period, duration, months, jobMonths, type Job } from '../data/experience';
+interface Props {
+  job: Job;
+  small?: boolean;
+}
+const { job: j, small } = Astro.props;
+const multi = j.roles.length > 1;
+---
+<li class="job">
+  <CompanyLogo logo={j.logo} href={j.url} small={small} />
+  <div class="job-body">
+    <div class="job-head">
+      <h2>
+        {j.url ? <a href={j.url}>{j.company}</a> : j.company}
+        {j.location && <span class="loc">{j.location}</span>}
+      </h2>
+      <span class="dur">{duration(jobMonths(j))}</span>
+    </div>
+    <ul class:list={['roles', { multi }]}>
+      {j.roles.map((r) => (
+        <li>
+          <span class="title">{r.title}</span>
+          <span class="when">{period(r)}{multi && ` · ${duration(months(r.start, r.end))}`}</span>
+          {r.note && <p class="note">{r.note}</p>}
+        </li>
+      ))}
+    </ul>
+    {j.about && <p class="about">{j.about}</p>}
+    {(j.links || j.writing) && (
+      <p class="job-links">
+        {j.links?.map((l) => <a href={l.url}>{l.label} ↗</a>)}
+        {j.writing?.map((w) => <a href={w.url} class="writing">✎ {w.label}</a>)}
+      </p>
+    )}
+  </div>
+</li>

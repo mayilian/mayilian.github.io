@@ -1,28 +1,38 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { jobs } from '../../data/experience';
+import Job from '../../components/Job.astro';
+import { jobs, side, move } from '../../data/experience';
+
+const split = jobs.findIndex((j) => j.company === move.after) + 1;
+const nl = jobs.slice(0, split);
+const am = jobs.slice(split);
 ---
-<Base title="Experience" description="Where David Mayilian has worked.">
+<Base title="Experience" description="Where David Mayilian has worked, from Yerevan to Amsterdam.">
   <h1>Experience</h1>
-  <p class="lede">Where I've worked as a software engineer.</p>
+  <p class="lede">
+    I've been writing software since 2012: test automation at Synopsys, Android apps in Yerevan,
+    backend platforms at VMware and Adyen, and now AI developer tools at AWS in Amsterdam.
+  </p>
+
   <ol class="jobs">
-    {jobs.map((j) => (
-      <li>
-        <a href={j.url} class="logo" style={`background:${j.logo.bg};color:${j.logo.fg}`} aria-hidden="true" tabindex="-1">
-          {j.logo.path ? (
-            <svg viewBox="0 0 24 24" width={j.logo.size ?? 22} height={j.logo.size ?? 22}><path fill="currentColor" d={j.logo.path} /></svg>
-          ) : (
-            <span>{j.logo.text}</span>
-          )}
-        </a>
-        <div>
-          <a href={j.url} class="company">{j.company}</a>
-          {j.role && <span class="role">{j.role}</span>}
-          {(j.period || j.location) && (
-            <p class="when">{[j.period, j.location].filter(Boolean).join(' · ')}</p>
-          )}
-        </div>
-      </li>
-    ))}
+    {nl.map((j) => <Job job={j} />)}
+    <li class="move">
+      <span class="logo move-dot" aria-hidden="true">✈︎</span>
+      <div class="job-body">
+        <p class="move-label"><strong>🇦🇲 {move.label.split(' → ')[0]} → 🇳🇱 {move.label.split(' → ')[1]}</strong> <span class="when">{move.date}</span></p>
+        <p class="job-links">{move.writing.map((w) => <a href={w.url} class="writing">✎ {w.label}</a>)}</p>
+      </div>
+    </li>
+    {am.map((j) => <Job job={j} />)}
   </ol>
+
+  <h2 class="section-title spaced">Alongside</h2>
+  <ol class="jobs side">
+    {side.map((j) => <Job job={j} small />)}
+  </ol>
+
+  <p class="exp-footer">
+    <a href="/projects/">Beyond work: projects →</a>
+    <a href="https://www.linkedin.com/in/davidmayilian">LinkedIn ↗</a>
+  </p>
 </Base>

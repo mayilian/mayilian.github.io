@@ -1,0 +1,26 @@
+---
+import type { Logo } from '../data/experience';
+interface Props {
+  logo: Logo;
+  href?: string;
+  small?: boolean;
+}
+const { logo, href, small } = Astro.props;
+const Tag = href ? 'a' : 'span';
+const size = logo.size ?? 22;
+---
+<Tag
+  href={href}
+  class:list={['logo', { small }]}
+  style={`background:${logo.bg};color:${logo.fg}`}
+  aria-hidden="true"
+  tabindex={href ? '-1' : undefined}
+>
+  {logo.svg ? (
+    <Fragment set:html={logo.svg} />
+  ) : logo.path ? (
+    <svg viewBox="0 0 24 24" width={size} height={size}><path fill="currentColor" d={logo.path} /></svg>
+  ) : (
+    <span>{logo.text}</span>
+  )}
+</Tag>
