@@ -64,7 +64,7 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0
    word, so the rest of the sentence never moves) and crossfaded in place.
    4 words x 1.2s. Delays are shifted by the fade-in time so the first word is
    already visible on load. */
-.hello { display: inline-grid; justify-items: start; vertical-align: bottom; }
+.hello { display: inline-grid; justify-items: start; }
 .hello span {
   grid-area: 1 / 1;
   opacity: 0;
