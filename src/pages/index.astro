@@ -22,13 +22,13 @@ const links = [
 ---
 <Base>
   <section class="intro">
-    <img src="/prof_pic.jpeg" alt="David Mayilian" width="96" height="96" class="avatar" />
+    <img src="/prof_pic.jpeg" alt="David Mayilian" width="148" height="148" class="avatar" />
     <div>
       <h1>David Mayilian</h1>
-      <p>
-        Hi, I'm David. I'm a software engineer at <a href="https://aws.amazon.com/">AWS</a> in Amsterdam. This blog is where I document and
-        share my thoughts, experiences, translations and projects.
+      <p class="hero-line">
+        Software engineer building generative AI at <a href="https://aws.amazon.com/">AWS</a>. <a href="/projects/">Product builder</a> after hours.
       </p>
+      <p class="hero-sub">Amsterdam, by way of Yerevan. Writing on books, cities and work, in English and Armenian.</p>
       <p class="links">
         {links.map(([name, href, path]) => (
           <a href={href} rel="me" class="icon" aria-label={name} title={name}>

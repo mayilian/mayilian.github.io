@@ -8,7 +8,7 @@ interface Props {
 }
 const { title, description = 'Personal blog of David Mayilian.' } = Astro.props;
 const fullTitle = title ? `${title} · David Mayilian` : 'David Mayilian';
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonical = new URL(Astro.url.pathname.replace(/^\/+/, '/'), Astro.site ?? 'https://davidmayilian.com');
 ---
 <!doctype html>
 <html lang="en">
