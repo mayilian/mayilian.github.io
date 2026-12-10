@@ -52,19 +52,30 @@ const hasArmenian = /[԰-֏]/.test(post.data.title);
         const btn = document.getElementById('like');
         const out = document.getElementById('like-count');
         const key = 'liked:' + path;
-        const show = (n, liked) => {
-          out.textContent = n;
+        const url = `${api}/likes?path=${encodeURIComponent(path)}`;
+        // Local previews never send likes, so never remember them either.
+        let liked = !local && !!localStorage.getItem(key);
+        let count = 0;
+        const show = () => {
+          out.textContent = count;
           btn.hidden = false;
           btn.setAttribute('aria-pressed', String(liked));
           btn.title = liked ? 'Thanks!' : 'Like this post';
         };
-        const url = `${api}/likes?path=${encodeURIComponent(path)}`;
-        fetch(url).then((r) => r.json()).then((d) => show(d.likes, !!localStorage.getItem(key))).catch(() => {});
+        fetch(url)
+          .then((r) => r.json())
+          .then((d) => { count = d.likes; show(); })
+          .catch(() => {});
         btn.addEventListener('click', () => {
-          if (localStorage.getItem(key)) return;
-          localStorage.setItem(key, '1');
-          show(Number(out.textContent) + 1, true);
-          if (!local) fetch(url, { method: 'POST' }).catch(() => {});
+          if (liked) return;
+          liked = true;
+          count += 1;
+          show();
+          if (local) return;
+          fetch(url, { method: 'POST' })
+            .then((r) => (r.ok ? r.json() : Promise.reject()))
+            .then((d) => { localStorage.setItem(key, '1'); count = d.likes; show(); })
+            .catch(() => { liked = false; count -= 1; show(); });
         });
       }
     </script>
