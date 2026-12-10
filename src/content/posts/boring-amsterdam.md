@@ -1,5 +1,5 @@
 ---
-title: Why is Amsterdam boring?
+title: Is Amsterdam Boring?
 date: 2022-10-04 00:50:00
 description: ""
 ---
