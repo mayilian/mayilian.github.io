@@ -15,7 +15,7 @@ const hasArmenian = /[԰-֏]/.test(post.data.title);
 <Base title={post.data.title} description={post.data.description || undefined}>
   <article lang={hasArmenian ? 'hy' : 'en'}>
     <header class="post-header">
-      <h1>{post.data.title}</h1>
+      <h1 style={`view-transition-name: post-${post.id}`}>{post.data.title}</h1>
       <p class="meta">
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
         {GOATCOUNTER_CODE && <span id="views" hidden></span>}
@@ -29,7 +29,7 @@ const hasArmenian = /[԰-֏]/.test(post.data.title);
     <a href="/blog/">← All writing</a>
     {LIKES_API && (
       <button id="like" type="button" aria-pressed="false" hidden>
-        <span aria-hidden="true">♥</span> <span id="like-count"></span>
+        <span class="heart" aria-hidden="true">♥</span> <span id="like-count"></span>
       </button>
     )}
   </div>
@@ -73,6 +73,7 @@ const hasArmenian = /[԰-֏]/.test(post.data.title);
           if (btn.disabled) return;
           const was = { liked, count };
           liked = !liked;
+          if (liked) { btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); }
           count = Math.max(0, count + (liked ? 1 : -1));
           show();
           btn.disabled = true;
